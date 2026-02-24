@@ -102,7 +102,7 @@
               "src/assets/vmware-wmks/js/wmks.min.js"
             ],
             "styles": [
-              "src/styles.css",
+              "src/styles/styles.scss",
               "./node_modules/bootstrap/scss/bootstrap-utilities.scss"
             ],
             "assets": ["src/assets", "src/favicon.ico"]
