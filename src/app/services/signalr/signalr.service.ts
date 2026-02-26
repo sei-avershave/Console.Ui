@@ -156,9 +156,24 @@ export class SignalRService {
   }
 
   private addUserHandlers() {
-    this.hubConnection.on('ActiveVirtualMachine', (vmId: string) => {
-      this.vmService.setActive(vmId);
-    });
+    this.hubConnection.on(
+      'ActiveVirtualMachine',
+      (
+        vmId: string,
+        userId: string,
+        lastSeen: string,
+        teamIds: string[],
+        viewIds: string[],
+      ) => {
+        // When following a user, only accept VM changes from the same view
+        if (this.viewId && viewIds?.length > 0) {
+          if (!viewIds.includes(this.viewId)) {
+            return; // Ignore cross-view VM changes
+          }
+        }
+        this.vmService.setActive(vmId);
+      },
+    );
   }
 
   private addCurrentUsersHandlers() {
